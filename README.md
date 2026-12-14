@@ -16,14 +16,15 @@ se mueve mucho y el USD no, la lista **no se guarda en CUP**:
 
 | Servicio | USD | CUP aprox. (a 860) |
 |---|---|---|
-| Desmaquillar | 0.50 | 430 |
+| Desmaquillar | 0.60 | 520 |
 | Pestañas de punto | 3 | 2 580 |
-| Retoque | 0.90–2 | 770–1 720 |
-| Retiro | 0.70 | 600 |
-| Depilación de cejas | 0.90 | 770 |
-| Tinte | 0.70 | 600 |
-| Laminado | 2 | 1 720 |
-| Cejas 4K | 3 | 2 580 |
+| Retoque (puede variar) | 2 | 1 720 |
+| Retiro | 0.50 | 430 |
+| Depilación de cejas (cera) | 0.90 | 770 |
+| Depilación de cejas (pinzas) | 0.70 | 600 |
+| Tinte | 0.85 | 730 |
+| Laminado | 3 | 2 580 |
+| Cejas 4K | 4 | 3 440 |
 
 ### ¿Cómo se actualiza sola la tasa? ¿Scraping a elTOQUE?
 
