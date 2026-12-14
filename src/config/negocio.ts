@@ -5,7 +5,7 @@
 // vive en este archivo y el resto del código no se toca.
 //
 // PRECIOS: se guardan SOLO en USD (precioUSD), tal como los pasó
-// la dueña en su lista oficial del 2026-10-29
+// la dueña en su lista oficial actualizada el 2026-12-14
 // (docs/precios-oficiales-2026-10-29.jpg: «Pago en CUP al cambio»).
 // La página los muestra en CUP convirtiendo con la tasa USD/CUP
 // de elTOQUE del día (ver src/lib/tasa.ts). Así, si el CUP se
@@ -15,7 +15,7 @@
 // de Cuba delante: 5363287239.
 // ============================================================
 
-/** Un precio fijo (3) o un rango según el caso (retoque: [0.9, 2]). */
+/** Un precio fijo (3) o un rango según el caso. */
 export type PrecioUSD = number | [number, number];
 
 export const negocio = {
@@ -96,7 +96,7 @@ export const negocio = {
       id: "desmaquillar",
       nombre: "Desmaquillar",
       descripcion: "Retirada del maquillaje antes del servicio, para trabajar sobre la zona limpia.",
-      precioUSD: 0.5 as PrecioUSD,
+      precioUSD: 0.6 as PrecioUSD,
       duracion: "1 h",
     },
     {
@@ -109,43 +109,50 @@ export const negocio = {
     {
       id: "retoque",
       nombre: "Retoque de pestañas",
-      descripcion: "Retoque para mantenerlas completas y parejas. El precio varía según el estado (0.90–2 USD).",
-      precioUSD: [0.9, 2] as PrecioUSD,
+      descripcion: "Retoque para mantenerlas completas y parejas. El precio puede variar según el estado.",
+      precioUSD: 2 as PrecioUSD,
       duracion: "1 h",
     },
     {
       id: "retiro",
       nombre: "Retiro de pestañas",
       descripcion: "Retirada de las pestañas con cuidado, sin maltratar las tuyas.",
-      precioUSD: 0.7 as PrecioUSD,
+      precioUSD: 0.5 as PrecioUSD,
       duracion: "1 h",
     },
     {
-      id: "depilacion-cejas",
-      nombre: "Depilación de cejas",
-      descripcion: "Limpieza y forma de la ceja para que se vea definida y natural.",
+      id: "depilacion-cejas-cera",
+      nombre: "Depilación de cejas (cera)",
+      descripcion: "Limpieza y forma de la ceja con cera, para que se vea definida y natural.",
       precioUSD: 0.9 as PrecioUSD,
+      duracion: "1 h",
+    },
+    {
+      id: "depilacion-cejas-pinzas",
+      nombre: "Depilación de cejas (pinzas)",
+      descripcion: "Limpieza y forma de la ceja con pinzas, para que se vea definida y natural.",
+      precioUSD: 0.7 as PrecioUSD,
       duracion: "1 h",
     },
     {
       id: "tinte",
       nombre: "Tinte de cejas",
       descripcion: "Tinte para dar color y presencia a la ceja.",
-      precioUSD: 0.7 as PrecioUSD,
+      precioUSD: 0.85 as PrecioUSD,
       duracion: "1 h",
     },
     {
       id: "laminado",
       nombre: "Laminado de cejas",
       descripcion: "Laminado para que la ceja se vea peinada, llena y en su sitio.",
-      precioUSD: 2 as PrecioUSD,
+      precioUSD: 3 as PrecioUSD,
       duracion: "1 h",
     },
     {
       id: "cejas-4k",
       nombre: "Cejas 4K",
       descripcion: "El trabajo completo de cejas, con acabado definido de alta precisión.",
-      precioUSD: 3 as PrecioUSD,
+      precioUSD: 4 as PrecioUSD,
       duracion: "1 h",
     },
   ],
