@@ -2,6 +2,7 @@ import Image from "next/image";
 import { negocio } from "@/config/negocio";
 import Servicios from "@/components/Servicios";
 import ReservaForm from "@/components/ReservaForm";
+import BotonReservar from "@/components/BotonReservar";
 import Reveal from "@/components/Reveal";
 import { whatsappConfigurado } from "@/lib/whatsapp";
 import { obtenerTasaUSD } from "@/lib/tasa";
@@ -47,12 +48,9 @@ export default async function Home() {
             <a className="hover:text-acento" href="#galeria">Trabajos</a>
             <a className="hover:text-acento" href="#como">Cómo reservar</a>
           </nav>
-          <a
-            href="#reservar"
-            className="bg-tinta px-5 py-2.5 text-sm font-bold text-papel transition hover:bg-acento"
-          >
+          <BotonReservar className="bg-tinta px-5 py-2.5 text-sm font-bold text-papel transition hover:bg-acento">
             Reservar
-          </a>
+          </BotonReservar>
         </div>
       </header>
 
@@ -72,12 +70,9 @@ export default async function Home() {
               </h1>
               <p className="anim-entra-2 mt-6 max-w-md text-base leading-7 text-tinta/70">{negocio.descripcion}</p>
               <div className="anim-entra-2 mt-8 flex flex-wrap items-center gap-5">
-                <a
-                  href="#reservar"
-                  className="bg-tinta px-7 py-3.5 font-bold text-papel shadow-[6px_6px_0_0_var(--acento)] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[3px_3px_0_0_var(--acento)]"
-                >
+                <BotonReservar className="bg-tinta px-7 py-3.5 font-bold text-papel shadow-[6px_6px_0_0_var(--acento)] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[3px_3px_0_0_var(--acento)]">
                   Reservar mi turno
-                </a>
+                </BotonReservar>
                 <a href="#servicios" className="font-semibold underline decoration-2 underline-offset-4 hover:text-acento">
                   Ver servicios y precios ↓
                 </a>
@@ -154,7 +149,7 @@ export default async function Home() {
           <CabeceraSeccion
             indice="01 — Servicios"
             titulo="Servicios y precios"
-            nota="Sin tarjetas iguales ni letra pequeña: el servicio, lo que dura y lo que cuesta. Toca «Reservar» y el formulario ya sale con ese servicio elegido."
+            nota="Sin tarjetas iguales ni letra pequeña: el servicio, lo que dura y lo que cuesta. Toca «Reservar» y se abre la ficha con ese servicio ya elegido."
           />
           <Reveal>
             <Servicios tasa={tasa} />
@@ -255,9 +250,12 @@ export default async function Home() {
               <p className="text-[11px] font-bold tracking-[0.24em] text-acento uppercase">04 — Reserva</p>
               <h2 className="font-display mt-1 text-4xl sm:text-5xl">Aparta tu turno</h2>
               <p className="mt-4 max-w-sm leading-7 text-tinta/70">
-                Rellena la ficha y se abre WhatsApp con el mensaje ya escrito. El negocio te confirma el turno en el
-                mismo chat.
+                Toca el botón, rellena la ficha que se abre y se abre WhatsApp con el mensaje ya escrito. El negocio
+                te confirma el turno en el mismo chat.
               </p>
+              <BotonReservar className="mt-6 bg-tinta px-7 py-3.5 font-bold text-papel shadow-[6px_6px_0_0_var(--acento)] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[3px_3px_0_0_var(--acento)]">
+                Reservar mi turno
+              </BotonReservar>
               <dl className="mt-8 text-sm">
                 <div className="flex justify-between gap-6 border-t border-linea py-3">
                   <dt className="font-bold tracking-[0.14em] text-tinta/55 uppercase">Zona</dt>
@@ -281,7 +279,13 @@ export default async function Home() {
             </div>
             <div className="lg:col-span-7">
               <Reveal>
-                <ReservaForm />
+                <div className="border border-linea bg-crema/60 p-6 leading-7 text-tinta/70 sm:p-8">
+                  <p className="font-display text-2xl text-tinta">Sin bajar hasta el final ni buscar el formulario.</p>
+                  <p className="mt-2">
+                    La ficha de reserva se abre encima de la página desde cualquier botón «Reservar»: eliges servicio,
+                    día y hora, y el mensaje sale listo para WhatsApp.
+                  </p>
+                </div>
               </Reveal>
             </div>
           </div>
@@ -328,14 +332,8 @@ export default async function Home() {
         </div>
       </footer>
 
-      {/* Botón fijo de reserva en móvil */}
-      <a
-        href="#reservar"
-        className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-full border border-papel/40 bg-tinta px-7 py-3 font-bold whitespace-nowrap text-papel shadow-[0_10px_30px_rgba(33,24,18,0.35)] sm:hidden"
-      >
-        Reservar cita
-      </a>
-      <div className="h-16 sm:hidden" aria-hidden />
+      {/* Diálogo de reserva: oculto hasta tocar «Reservar» */}
+      <ReservaForm />
     </main>
   );
 }

@@ -1,20 +1,26 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { negocio } from "@/config/negocio";
 import { enlaceWhatsApp, mensajeReserva, whatsappConfigurado } from "@/lib/whatsapp";
 import { esDiaLaboral, generarHoras, hoyISO, sumarDias } from "@/lib/agenda";
 import { EVENTO_SERVICIO } from "./Servicios";
 
 /**
- * Formulario de reserva con forma de ficha/vale en papel: campos con
- * solo línea inferior y botón de WhatsApp. Al enviar se abre wa.me
- * con el mensaje ya armado (ver src/lib/whatsapp.ts).
+ * Diálogo de reserva: la ficha/vale en papel de siempre, pero ya
+ * no vive al final de la página. Se abre encima al tocar cualquier
+ * botón «Reservar» (cabecera, hero, cada servicio o sección final)
+ * y se cierra con la ✕, tocando fuera o con Escape. Al enviar se
+ * abre wa.me con el mensaje ya armado (ver src/lib/whatsapp.ts).
  *
- * Las horas ya no se escriben a mano: salen de la rejilla de turnos
- * de la agenda (src/lib/agenda.ts) y las que la dueña marcó como
- * ocupadas en su panel salen oscuras y no se pueden elegir.
+ * Las horas salen de la rejilla de turnos de la agenda
+ * (src/lib/agenda.ts) y las que la dueña marcó como ocupadas en su
+ * vista administradora salen oscuras y no se pueden elegir.
  */
+
+// Evento que abre el diálogo; el detalle es el id del servicio a
+// dejar elegido, o undefined para conservar el que hubiera.
+export const EVENTO_ABRIR_RESERVA = "pestanas:abrir-reserva";
 export default function ReservaForm() {
   const [nombre, setNombre] = useState("");
   const [servicioId, setServicioId] = useState(negocio.servicios[0]?.id ?? "");
@@ -35,14 +41,23 @@ export default function ReservaForm() {
     () => "",
   );
 
-  // Si la clienta tocó «Reservar» en un servicio, ese queda elegido aquí.
+  const dialogoRef = useRef<HTMLDialogElement>(null);
+
+  // Cualquier botón «Reservar» abre el diálogo; si viene de un
+  // servicio concreto, ese servicio queda ya elegido en la ficha.
   useEffect(() => {
-    const alSeleccionar = (e: Event) => {
-      const id = (e as CustomEvent<string>).detail;
-      if (negocio.servicios.some((s) => s.id === id)) setServicioId(id);
+    const alAbrir = (e: Event) => {
+      const id = (e as CustomEvent<string | undefined>).detail;
+      if (id && negocio.servicios.some((s) => s.id === id)) setServicioId(id);
+      const dialogo = dialogoRef.current;
+      if (dialogo && !dialogo.open) dialogo.showModal();
     };
-    window.addEventListener(EVENTO_SERVICIO, alSeleccionar);
-    return () => window.removeEventListener(EVENTO_SERVICIO, alSeleccionar);
+    window.addEventListener(EVENTO_ABRIR_RESERVA, alAbrir);
+    window.addEventListener(EVENTO_SERVICIO, alAbrir);
+    return () => {
+      window.removeEventListener(EVENTO_ABRIR_RESERVA, alAbrir);
+      window.removeEventListener(EVENTO_SERVICIO, alAbrir);
+    };
   }, []);
 
   // Al cambiar el día se limpian la hora y la disponibilidad
@@ -121,11 +136,30 @@ export default function ReservaForm() {
   const claseEtiqueta = "block text-xs font-bold tracking-[0.16em] text-tinta/55 uppercase";
 
   return (
+    <dialog
+      ref={dialogoRef}
+      aria-label="Reservar un turno"
+      onClick={(e) => {
+        // Tocar el fondo oscuro (fuera de la ficha) cierra el diálogo.
+        if (e.target === dialogoRef.current) dialogoRef.current?.close();
+      }}
+      className="m-auto max-h-[92dvh] w-[min(94vw,42rem)] overflow-y-auto bg-transparent p-0 backdrop:bg-tinta/60"
+    >
     <div className="relative bg-[#fffdf6] shadow-[10px_10px_0_0_var(--tinta)] ring-1 ring-linea">
       {/* Cabecera del vale */}
-      <div className="flex items-center justify-between border-b-2 border-dashed border-linea px-6 py-4 sm:px-8">
+      <div className="flex items-center justify-between gap-4 border-b-2 border-dashed border-linea px-6 py-4 sm:px-8">
         <span className="font-display text-lg">Ficha de reserva</span>
-        <span className="text-xs font-bold tracking-[0.18em] text-acento uppercase">Por WhatsApp</span>
+        <span className="flex items-center gap-4">
+          <span className="text-xs font-bold tracking-[0.18em] text-acento uppercase">Por WhatsApp</span>
+          <button
+            type="button"
+            aria-label="Cerrar la reserva"
+            onClick={() => dialogoRef.current?.close()}
+            className="flex h-9 w-9 items-center justify-center border-2 border-linea text-lg font-bold transition hover:border-acento hover:text-acento"
+          >
+            ✕
+          </button>
+        </span>
       </div>
 
       <div className="grid gap-5 px-6 py-6 sm:grid-cols-2 sm:px-8 sm:py-8">
@@ -258,5 +292,6 @@ export default function ReservaForm() {
       <span className="absolute top-[57px] -left-3 h-6 w-6 rounded-full bg-papel ring-1 ring-linea" aria-hidden />
       <span className="absolute top-[57px] -right-3 h-6 w-6 rounded-full bg-papel ring-1 ring-linea" aria-hidden />
     </div>
+    </dialog>
   );
 }

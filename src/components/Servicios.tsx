@@ -12,22 +12,18 @@ export const EVENTO_SERVICIO = "pestanas:servicio-elegido";
  * El precio se guarda en USD en el config y aquí se muestra ya
  * convertido a CUP con la tasa que el servidor trajo de elTOQUE
  * (prop `tasa`, ver src/app/page.tsx y src/lib/tasa.ts).
- * Al tocar «Reservar» se avisa al formulario (evento) y se baja
- * a él con ese servicio ya seleccionado.
+ * Al tocar «Reservar» se abre el diálogo de reserva (evento)
+ * con ese servicio ya seleccionado.
  */
 export default function Servicios({ tasa }: { tasa: TasaInfo }) {
   const elegir = (id: string) => {
     window.dispatchEvent(new CustomEvent<string>(EVENTO_SERVICIO, { detail: id }));
-    document.getElementById("reservar")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <div>
       <p className="mb-6 border border-linea bg-crema/70 px-4 py-3 text-sm leading-6">
-        <strong>Pago en CUP al cambio del día.</strong> Precios calculados con{" "}
-        {tasa.fuente === "elTOQUE" ? "la tasa de elTOQUE" : "una tasa de respaldo"}:{" "}
-        <strong>1 USD = {tasa.tasa} CUP</strong>, redondeados a la decena. Si el cambio se mueve, el precio en CUP se
-        mueve solo, sin tocar la lista.
+        <strong>Se acepta el cambio al toque.</strong>
       </p>
       {negocio.servicios.map((s, i) => (
         <article

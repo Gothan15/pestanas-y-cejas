@@ -33,7 +33,10 @@ export async function GET(req: NextRequest) {
       orderBy: [{ fecha: "asc" }, { hora: "asc" }],
     });
     return NextResponse.json({ ocupados });
-  } catch {
+  } catch (e) {
+    // El error real queda en los logs del servidor; a la clienta
+    // solo le llega el mensaje genérico de abajo.
+    console.error("disponibilidad:", e);
     return NextResponse.json({ error: "No se pudo consultar la disponibilidad" }, { status: 500 });
   }
 }

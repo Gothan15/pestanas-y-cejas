@@ -56,15 +56,16 @@ igual, con la tasa de respaldo.
 
 ## Cómo funciona la reserva
 
-1. La clienta toca «Reservar» en un servicio.
-2. El formulario ya trae ese servicio elegido; pone nombre, elige
+1. La clienta toca «Reservar» (cabecera, hero o un servicio).
+2. Se abre el diálogo de reserva, con ese servicio ya elegido si
+   vino de uno; pone nombre, elige
    día y toca una hora de la rejilla de turnos.
 3. Los turnos ya ocupados salen oscuros y no se pueden tocar
    (ver la sección del panel, abajo).
 4. Se abre WhatsApp (63 28 72 39) con el mensaje armado y el
    negocio confirma el turno en el chat.
 
-## Horarios ocupados y el panel de la dueña
+## Horarios ocupados y la vista administradora
 
 Esto lo pidió la dueña y es la «versión ligera» a propósito: la
 reserva sigue siendo por WhatsApp (así trabaja ella), pero la
@@ -81,18 +82,23 @@ clientas vive aquí):
   avisa y no muestra rejilla. Si la consulta falla, se ofrecen
   todos los turnos y la clienta confirma el suyo por WhatsApp,
   como antes: la página nunca se rompe por esto.
-- **`/panel`** (privado): la dueña entra con su clave, elige el
-  día y toca las horas para ocuparlas o liberarlas, con una nota
-  opcional (por ejemplo el nombre de la clienta, para acordarse).
-  Abajo ve la lista de próximos horarios ocupados y puede
-  quitarlos. Está pensado para el móvil y sin tecnicismos.
+- **`/panel`** (vista administradora, sin login): se entra solo
+  desde el enlace secreto guardado en el móvil de la dueña
+  (`/api/panel/entrar?t=<secreto>`), que deja una cookie larga y
+  aterriza en `/panel` sin el secreto en la dirección. Ahí ve
+  los turnos libres y ocupados del día, toca las horas para
+  ocuparlas o liberarlas, con una nota opcional, y abajo la
+  lista de próximos ocupados. Sin el enlace, `/panel` solo
+  explica que es la vista de la dueña.
 
 Variables que necesita (ver `.env.example`):
 
 - `DATABASE_URL`: el PostgreSQL donde vive la tabla de bloqueos.
-- `PANEL_CLAVE`: la clave con la que entra la dueña. La sesión va
-  en una cookie firmada (jose) que dura 7 días; si se cambia la
-  clave, las sesiones abiertas dejan de valer.
+- `PANEL_ENLACE_SECRETO`: el secreto del enlace de entrada de
+  la dueña (cadena larga y aleatoria; cambiarla invalida el
+  enlace anterior). Si no está puesta se usa `PANEL_CLAVE`.
+- `PANEL_CLAVE`: firma las sesiones (cookie jose de 180 días);
+  si se cambia, las sesiones abiertas dejan de valer.
 
 **El horario es provisional.** Los días y horas que se ofrecen
 salen de `negocio.agenda` en `src/config/negocio.ts` (hoy: lunes
