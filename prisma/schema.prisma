@@ -4,8 +4,13 @@
 // siguen llegando por WhatsApp; aquí no hay datos de clientas.
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider   = "prisma-client"
+  output     = "../src/generated/prisma"
+  // Sin motor Rust: en Vercel el Query Engine binario no llegaba al
+  // runtime (rhel-openssl-3.0.x) y /api/disponibilidad respondía 500.
+  // Con engineType = "client" el cliente usa el adaptador de driver
+  // (@prisma/adapter-pg, ver src/lib/db.ts) y no necesita binario.
+  engineType = "client"
 }
 
 datasource db {
