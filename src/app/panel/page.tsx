@@ -1,13 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { negocio } from "@/config/negocio";
 import { esDiaLaboral, fechaBonita, generarHoras, hoyISO, sumarDias } from "@/lib/agenda";
 
-// Panel privado de la dueña: marcar los horarios ocupados.
-// Pensado para el móvil y para alguien no técnico: entrar con la
-// clave, tocar una hora para ocuparla, tocarla otra vez para
-// liberarla. Lo que se marca aquí deja de ofrecerse en la web.
+// Vista administradora de la dueña: turnos ocupados y libres.
+// Sin login: se entra solo desde el enlace secreto guardado en
+// su móvil (ver src/lib/panelAuth.ts). Pensada para el móvil y
+// para alguien no técnico: tocar una hora libre la ocupa, tocar
+// una ocupada la libera. Lo marcado aquí deja de ofrecerse en
+// la vista de clientas.
 
 type Bloqueo = {
   id: string;
@@ -18,8 +21,6 @@ type Bloqueo = {
 
 export default function PanelPage() {
   const [autenticada, setAutenticada] = useState<boolean | null>(null);
-  const [clave, setClave] = useState("");
-  const [errorLogin, setErrorLogin] = useState("");
   const [bloqueos, setBloqueos] = useState<Bloqueo[]>([]);
   const [fecha, setFecha] = useState("");
   const [nota, setNota] = useState("");
@@ -61,23 +62,6 @@ export default function PanelPage() {
       if (data.autenticada) await cargarBloqueos();
     })();
   }, [cargarBloqueos]);
-
-  const entrar = async () => {
-    setErrorLogin("");
-    const res = await fetch("/api/panel/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ clave }),
-    });
-    if (res.ok) {
-      setClave("");
-      setAutenticada(true);
-      await cargarBloqueos();
-      return;
-    }
-    const data = (await res.json().catch(() => ({}))) as { error?: string };
-    setErrorLogin(data.error ?? "No se pudo entrar. Revisa la clave.");
-  };
 
   const salir = async () => {
     await fetch("/api/panel/logout", { method: "POST" });
@@ -142,9 +126,9 @@ export default function PanelPage() {
     <main className="min-h-screen bg-papel text-tinta">
       <div className="mx-auto max-w-xl px-5 py-8 sm:py-12">
         <p className="text-[11px] font-bold tracking-[0.24em] text-acento uppercase">
-          {negocio.nombre} · Panel privado
+          {negocio.nombre} · Vista administradora
         </p>
-        <h1 className="font-display mt-2 text-4xl">Horarios ocupados</h1>
+        <h1 className="font-display mt-2 text-4xl">Turnos ocupados y libres</h1>
         <p className="mt-3 text-sm leading-6 text-tinta/65">
           Cuando confirmes una cita por WhatsApp, marca aquí su día y su hora: ese turno sale oscuro
           en la página y nadie más lo puede pedir.
@@ -154,28 +138,15 @@ export default function PanelPage() {
           <p className="mt-10 text-sm text-tinta/60">Cargando…</p>
         ) : !autenticada ? (
           <div className="mt-8 bg-[#fffdf6] p-6 shadow-[8px_8px_0_0_var(--tinta)] ring-1 ring-linea">
-            <label className="block text-xs font-bold tracking-[0.16em] text-tinta/55 uppercase">
-              Tu clave
-              <input
-                type="password"
-                className={claseInput}
-                value={clave}
-                onChange={(e) => setClave(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && entrar()}
-                placeholder="Escribe la clave del panel"
-                autoComplete="current-password"
-              />
-            </label>
-            <button
-              type="button"
-              onClick={entrar}
-              className="mt-5 w-full bg-tinta px-6 py-3 font-bold text-papel transition hover:bg-acento"
-            >
-              Entrar
-            </button>
-            {errorLogin ? (
-              <p className="mt-4 border border-acento/40 bg-crema px-4 py-3 text-sm leading-6">{errorLogin}</p>
-            ) : null}
+            <p className="font-display text-2xl">Esta vista es solo para la dueña.</p>
+            <p className="mt-3 text-sm leading-6 text-tinta/65">
+              No hay clave que escribir: se entra desde el enlace secreto guardado en su móvil. Si eres
+              Darianna, abre ese enlace; si lo perdiste, pide uno nuevo. Las clientas reservan desde la
+              página principal.
+            </p>
+            <Link href="/" className="mt-5 inline-block bg-tinta px-6 py-3 font-bold text-papel transition hover:bg-acento">
+              Ir a la página de reservas
+            </Link>
           </div>
         ) : (
           <>
@@ -204,6 +175,16 @@ export default function PanelPage() {
                 </label>
               </div>
               <p className="font-display mt-5 text-lg capitalize">{fechaBonita(fechaSel)}</p>
+              {laboral ? (
+                <p className="mt-2 flex flex-wrap gap-2 text-sm font-semibold">
+                  <span className="border-2 border-linea bg-papel px-3 py-1">
+                    Libres: {horas.filter((h) => !ocupadosDelDia.has(h) && !horaYaPaso(h)).length}
+                  </span>
+                  <span className="bg-tinta px-3 py-1 text-papel">
+                    Ocupados: {horas.filter((h) => ocupadosDelDia.has(h)).length}
+                  </span>
+                </p>
+              ) : null}
 
               {!laboral ? (
                 <p className="mt-4 border border-linea bg-crema px-4 py-3 text-sm leading-6">
@@ -292,7 +273,7 @@ export default function PanelPage() {
               onClick={salir}
               className="mt-10 text-sm font-semibold text-tinta/60 underline underline-offset-4 hover:text-acento"
             >
-              Salir del panel
+              Salir de esta vista
             </button>
             <p className="mt-2 text-xs text-tinta/45">
               Horario de trabajo actual: {negocio.agenda.apertura}–{negocio.agenda.cierre}, turnos de{" "}

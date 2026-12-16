@@ -17,7 +17,8 @@ export async function GET() {
       orderBy: [{ fecha: "asc" }, { hora: "asc" }],
     });
     return NextResponse.json({ bloqueos });
-  } catch {
+  } catch (e) {
+    console.error("panel/bloqueos GET:", e);
     return NextResponse.json({ error: "No se pudieron cargar los horarios" }, { status: 500 });
   }
 }
@@ -54,7 +55,8 @@ export async function POST(req: NextRequest) {
     if (existente) return NextResponse.json({ bloqueo: existente, yaExistia: true });
     const bloqueo = await prisma.horarioOcupado.create({ data: { fecha, hora, nota } });
     return NextResponse.json({ bloqueo }, { status: 201 });
-  } catch {
+  } catch (e) {
+    console.error("panel/bloqueos POST:", e);
     return NextResponse.json({ error: "No se pudo guardar el horario" }, { status: 500 });
   }
 }

@@ -160,11 +160,11 @@ export const negocio = {
   pasos: [
     {
       titulo: "Elige el servicio",
-      texto: "Toca «Reservar» en el servicio que quieres y bajas directo al formulario con ese servicio ya elegido.",
+      texto: "Toca «Reservar» en el servicio que quieres y se abre la ficha con ese servicio ya elegido.",
     },
     {
       titulo: "Escribe por WhatsApp",
-      texto: "El formulario arma el mensaje por ti: servicio, día y hora. Solo tienes que darle enviar al +53 63 28 72 39.",
+      texto: "La ficha arma el mensaje por ti: servicio, día y hora. Solo tienes que darle enviar al +53 63 28 72 39.",
     },
     {
       titulo: "Te confirman el turno",

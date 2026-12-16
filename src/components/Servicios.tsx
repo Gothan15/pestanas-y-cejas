@@ -12,13 +12,12 @@ export const EVENTO_SERVICIO = "pestanas:servicio-elegido";
  * El precio se guarda en USD en el config y aquí se muestra ya
  * convertido a CUP con la tasa que el servidor trajo de elTOQUE
  * (prop `tasa`, ver src/app/page.tsx y src/lib/tasa.ts).
- * Al tocar «Reservar» se avisa al formulario (evento) y se baja
- * a él con ese servicio ya seleccionado.
+ * Al tocar «Reservar» se abre el diálogo de reserva (evento)
+ * con ese servicio ya seleccionado.
  */
 export default function Servicios({ tasa }: { tasa: TasaInfo }) {
   const elegir = (id: string) => {
     window.dispatchEvent(new CustomEvent<string>(EVENTO_SERVICIO, { detail: id }));
-    document.getElementById("reservar")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (

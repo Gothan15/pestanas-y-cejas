@@ -9,8 +9,12 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 function crearCliente() {
+  // La integración de Neon en Vercel puede dejar la cadena como
+  // POSTGRES_URL en vez de DATABASE_URL: se aceptan las dos para
+  // que la agenda no se caiga por el nombre de la variable.
   const adapter = new PrismaPg({
-    connectionString: process.env.DATABASE_URL,
+    connectionString:
+      process.env.DATABASE_URL ?? process.env.POSTGRES_URL ?? process.env.POSTGRES_PRISMA_URL,
   });
   return new PrismaClient({ adapter });
 }
