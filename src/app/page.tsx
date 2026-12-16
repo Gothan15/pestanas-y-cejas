@@ -328,14 +328,6 @@ export default async function Home() {
         </div>
       </footer>
 
-      {/* Botón fijo de reserva en móvil */}
-      <a
-        href="#reservar"
-        className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-full border border-papel/40 bg-tinta px-7 py-3 font-bold whitespace-nowrap text-papel shadow-[0_10px_30px_rgba(33,24,18,0.35)] sm:hidden"
-      >
-        Reservar cita
-      </a>
-      <div className="h-16 sm:hidden" aria-hidden />
     </main>
   );
 }
