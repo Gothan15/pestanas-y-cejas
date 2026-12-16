@@ -4,7 +4,6 @@ import Servicios from "@/components/Servicios";
 import ReservaForm from "@/components/ReservaForm";
 import BotonReservar from "@/components/BotonReservar";
 import Reveal from "@/components/Reveal";
-import { whatsappConfigurado } from "@/lib/whatsapp";
 import { obtenerTasaUSD } from "@/lib/tasa";
 
 const S = negocio.secciones;
@@ -46,7 +45,6 @@ export default async function Home() {
           <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
             <a className="hover:text-acento" href="#servicios">Servicios</a>
             <a className="hover:text-acento" href="#galeria">Trabajos</a>
-            <a className="hover:text-acento" href="#como">Cómo reservar</a>
           </nav>
           <BotonReservar className="bg-tinta px-5 py-2.5 text-sm font-bold text-papel transition hover:bg-acento">
             Reservar
@@ -149,7 +147,6 @@ export default async function Home() {
           <CabeceraSeccion
             indice="01 — Servicios"
             titulo="Servicios y precios"
-            nota="Sin tarjetas iguales ni letra pequeña: el servicio, lo que dura y lo que cuesta. Toca «Reservar» y se abre la ficha con ese servicio ya elegido."
           />
           <Reveal>
             <Servicios tasa={tasa} />
@@ -164,7 +161,6 @@ export default async function Home() {
             <CabeceraSeccion
               indice="02 — Trabajos"
               titulo="Trabajos reales"
-              nota="Esta tira es solo para fotos reales del negocio. Mientras no estén, los marcos se quedan esperando: aquí no se pone el trabajo de otra persona."
             />
           </div>
           <Reveal>
@@ -205,90 +201,6 @@ export default async function Home() {
               ))}
             </div>
           </Reveal>
-        </section>
-      ) : null}
-
-      {/* CÓMO RESERVAR */}
-      {S.comoReservar ? (
-        <section id="como" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 lg:py-24">
-          <CabeceraSeccion indice="03 — Cómo reservar" titulo="Reservar es así de corto" />
-          <Reveal>
-            <div className="grid border-y border-linea sm:grid-cols-3 sm:divide-x sm:divide-linea">
-              {negocio.pasos.map((p, i) => (
-                <div key={p.titulo} className="border-t border-linea p-6 first:border-t-0 sm:border-t-0 sm:p-8">
-                  <span className="font-display text-6xl text-dorado">{i + 1}</span>
-                  <h3 className="font-display mt-3 text-2xl">{p.titulo}</h3>
-                  <p className="mt-2 text-sm leading-6 text-tinta/65">{p.texto}</p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </section>
-      ) : null}
-
-      {/* FRASE */}
-      {S.frase ? (
-        <section className="px-5 pb-20 sm:px-8">
-          <Reveal>
-            <blockquote className="mx-auto max-w-3xl text-center">
-              <p className="font-display text-3xl leading-snug italic sm:text-[2.6rem] sm:leading-[1.25]">
-                «{negocio.frase}»
-              </p>
-              <cite className="mt-5 block text-xs font-bold tracking-[0.22em] text-tinta/55 uppercase not-italic">
-                — {negocio.fraseAutor}
-              </cite>
-            </blockquote>
-          </Reveal>
-        </section>
-      ) : null}
-
-      {/* RESERVAR */}
-      {S.reservar ? (
-        <section id="reservar" className="grano scroll-mt-24 border-t border-linea">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:py-24">
-            <div className="lg:col-span-5">
-              <p className="text-[11px] font-bold tracking-[0.24em] text-acento uppercase">04 — Reserva</p>
-              <h2 className="font-display mt-1 text-4xl sm:text-5xl">Aparta tu turno</h2>
-              <p className="mt-4 max-w-sm leading-7 text-tinta/70">
-                Toca el botón, rellena la ficha que se abre y se abre WhatsApp con el mensaje ya escrito. El negocio
-                te confirma el turno en el mismo chat.
-              </p>
-              <BotonReservar className="mt-6 bg-tinta px-7 py-3.5 font-bold text-papel shadow-[6px_6px_0_0_var(--acento)] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[3px_3px_0_0_var(--acento)]">
-                Reservar mi turno
-              </BotonReservar>
-              <dl className="mt-8 text-sm">
-                <div className="flex justify-between gap-6 border-t border-linea py-3">
-                  <dt className="font-bold tracking-[0.14em] text-tinta/55 uppercase">Zona</dt>
-                  <dd className="text-right font-semibold">{negocio.zona}</dd>
-                </div>
-                <div className="flex justify-between gap-6 border-t border-linea py-3">
-                  <dt className="font-bold tracking-[0.14em] text-tinta/55 uppercase">Dirección</dt>
-                  <dd className="text-right font-semibold">{negocio.direccion}</dd>
-                </div>
-                <div className="flex justify-between gap-6 border-t border-linea py-3">
-                  <dt className="font-bold tracking-[0.14em] text-tinta/55 uppercase">Horario</dt>
-                  <dd className="text-right font-semibold">{negocio.horario}</dd>
-                </div>
-                <div className="flex justify-between gap-6 border-t border-b border-linea py-3">
-                  <dt className="font-bold tracking-[0.14em] text-tinta/55 uppercase">WhatsApp</dt>
-                  <dd className="text-right font-semibold">
-                    {whatsappConfigurado() ? "63 28 72 39" : "Por confirmar"}
-                  </dd>
-                </div>
-              </dl>
-            </div>
-            <div className="lg:col-span-7">
-              <Reveal>
-                <div className="border border-linea bg-crema/60 p-6 leading-7 text-tinta/70 sm:p-8">
-                  <p className="font-display text-2xl text-tinta">Sin bajar hasta el final ni buscar el formulario.</p>
-                  <p className="mt-2">
-                    La ficha de reserva se abre encima de la página desde cualquier botón «Reservar»: eliges servicio,
-                    día y hora, y el mensaje sale listo para WhatsApp.
-                  </p>
-                </div>
-              </Reveal>
-            </div>
-          </div>
         </section>
       ) : null}
 
