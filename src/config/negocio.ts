@@ -207,9 +207,6 @@ export const negocio = {
     cinta: true,
     servicios: true,
     galeria: true,
-    comoReservar: true,
-    frase: false, // frase retirada a petición de Gothan (2026-12-16)
-    reservar: true,
     retoques: true,
   },
 };
