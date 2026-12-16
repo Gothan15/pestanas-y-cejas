@@ -204,43 +204,46 @@ export default async function Home() {
         </section>
       ) : null}
 
-      {/* RETOQUES */}
-      {S.retoques ? (
-        <section className="bg-tinta text-papel">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8">
-            {negocio.retoques.map((r) => (
-              <div key={r.servicio}>
-                <p className="text-[11px] font-bold tracking-[0.24em] text-papel/60 uppercase">
-                  Retoque de {r.servicio.toLowerCase()}
-                </p>
-                <p className="font-display mt-2 text-5xl text-[#d9a441] sm:text-6xl">{r.cada}</p>
-                <p className="mt-2 max-w-sm text-sm leading-6 text-papel/65">
-                  Aparta el retoque al salir de tu cita y no dejas que el trabajo se venza.
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {/* PIE */}
+      {/* RETOQUES + PIE: una sola franja, sin repetir */}
       <footer className="bg-tinta text-papel">
-        <div className="mx-auto max-w-6xl border-t border-papel/15 px-5 py-12 sm:px-8">
-          <p className="font-display text-4xl sm:text-6xl">{negocio.nombre}</p>
-          <div className="mt-6 flex flex-wrap gap-x-10 gap-y-2 text-sm text-papel/70">
-            <span>{negocio.rubro}</span>
-            <span>{negocio.zona}</span>
-            <span>{negocio.horario}</span>
+        <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+          {S.retoques ? (
+            <>
+              <p className="text-[11px] font-bold tracking-[0.24em] text-papel/60 uppercase">
+                Retoque
+              </p>
+              <div className="mt-3 grid grid-cols-2 gap-4">
+                {negocio.retoques.map((r) => (
+                  <div
+                    key={r.servicio}
+                    className="border border-papel/15 px-4 py-3"
+                  >
+                    <p className="text-xs font-semibold tracking-wide text-papel/70 uppercase">
+                      {r.servicio}
+                    </p>
+                    <p className="font-display mt-1 text-3xl text-[#d9a441] sm:text-4xl">
+                      {r.cada}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 text-sm text-papel/65">
+                Aparta el retoque al salir de tu cita.
+              </p>
+            </>
+          ) : null}
+          <div className="mt-8 flex flex-wrap items-baseline gap-x-6 gap-y-1 border-t border-papel/15 pt-6">
+            <p className="font-display text-2xl">{negocio.nombre}</p>
+            <p className="text-sm text-papel/70">
+              {negocio.zona} · {negocio.horario}
+            </p>
             {negocio.redes.instagram ? (
-              <a className="underline underline-offset-4" href={negocio.redes.instagram}>
+              <a className="text-sm underline underline-offset-4" href={negocio.redes.instagram}>
                 Instagram
               </a>
             ) : null}
           </div>
-          <p className="mt-10 text-xs leading-5 text-papel/45">
-            {negocio.moneda.notaPago} Los precios en CUP de esta página se calculan solos desde la lista en USD
-            con la tasa del día; la lista oficial está en src/config/negocio.ts.
-          </p>
+          <p className="mt-3 text-xs text-papel/45">{negocio.moneda.notaPago}</p>
         </div>
       </footer>
 
